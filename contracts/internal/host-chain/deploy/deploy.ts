@@ -190,7 +190,11 @@ async function ACLSetup(
  * @param aclContract The ACL proxy contract
  * @param ownerSigner The ACL owner (allowed to call the address setters)
  */
-async function ACPInfrastructureSetup(aclContract: any, ownerSigner: any, adminDelay: number) {
+export async function ACPInfrastructureSetup(
+  aclContract: any,
+  ownerSigner: any,
+  adminDelay: number,
+) {
   try {
     const revokerFactory = await ethers.getContractFactory("ACPTimestampRevoker");
     const revoker = await revokerFactory.deploy();
